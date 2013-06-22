@@ -7,3 +7,5 @@ To use this library please review the Wiki pages below. You will find all of the
 #####[SuperToast](https://github.com/JohnPersano/Supertoasts/wiki/SuperToast)
 #####[SuperActivityToasts](https://github.com/JohnPersano/Supertoasts/wiki/SuperActivityToast)
 #####[SuperButtonToast](https://github.com/JohnPersano/Supertoasts/wiki/SuperButtonToast)
+#####[SuperCardToast](https://github.com/JohnPersano/Supertoasts/wiki/SuperCardToast)
+#####[SuperProgressToast](https://github.com/JohnPersano/Supertoasts/wiki/SuperProgressToast)
