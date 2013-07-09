@@ -1,4 +1,4 @@
-### Introduction
+### NEW WIKI FOR NEW VERSION COMING SOON
 Welcome to the SuperToasts library Wiki!
 
 ### Usage
