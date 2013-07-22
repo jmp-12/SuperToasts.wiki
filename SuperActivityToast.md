@@ -15,6 +15,7 @@ SuperActivityToasts should be used wherever an Activity Context is available. Su
 6. SuperActivityToasts can have an OnClickListener attached to them.
 7. Touch to dismiss function.
 8. SuperActivityToasts are attached to the Activity's content, not the WindowManager.
+9. Four Types that include Toast, Button, Progress, and Progress Horizontal.
 
 ### Examples
 To create a simple SuperActivityToast developers can create a new object.
@@ -32,7 +33,7 @@ Developers can also use a static method.
 
 To style a SuperActivityToast developers will have to create a new object.
 
-<pre  style="font-family:arial;font-size:12px;border:1px dashed #CCCCCC;width:99%;height:auto;overflow:auto;background:#f0f0f0;;background-image:URL(http://2.bp.blogspot.com/_z5ltvMQPaa8/SjJXr_U2YBI/AAAAAAAAAAM/46OqEP32CJ8/s320/codebg.gif);padding:0px;color:#000000;text-align:left;line-height:20px;"><code style="color:#000000;word-wrap:normal;"> SuperActivityToast mSuperActivityToast = new SuperActivityToast(this);  
+<pre  style="font-family:arial;font-size:12px;border:1px dashed #CCCCCC;width:99%;height:auto;overflow:auto;background:#f0f0f0;;background-image:URL(http://2.bp.blogspot.com/_z5ltvMQPaa8/SjJXr_U2YBI/AAAAAAAAAAM/46OqEP32CJ8/s320/codebg.gif);padding:0px;color:#000000;text-align:left;line-height:20px;"><code style="color:#000000;word-wrap:normal;"> SuperActivityToast mSuperActivityToast = new SuperActivityToast(this, SuperToast.Type.TOAST);  
  mSuperActivityToast.setDuration(SuperToastConstants.DURATION_LONG);  
  mSuperActivityToast.setShowAnimation(mShowAnimation);  
  mSuperActivityToast.setDismissAnimation(mDismissAnimation);  
