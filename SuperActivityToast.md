@@ -4,7 +4,7 @@
 SuperActivityToasts are made to replace stock Android Toasts that are used in an Activity Context. SuperActivityToasts can NOT be used in a non-Activity Context.
 
 ### Usage
-SuperActivityToasts should be used wherever an Activity Context is available. SuperActivityToasts attach themselves to the Activity's content meaning that the SuperActivityToast will not linger from screen to screen. When the Activity's content gets destroyed the SuperActivityToast gets destroyed along with it, eliminating out of Context messages.
+SuperActivityToasts should be used wherever an Activity Context is available. SuperActivityToasts attach themselves to the Activity's content meaning that the SuperActivityToast will not linger from screen to screen. When the Activity's content gets destroyed the SuperActivityToast gets destroyed along with it, eliminating out of Context messages. There are four types of SuperActivityToasts: STANDARD, BUTTON, PROGRESS, and PROGRESS_HORIZONTAL. 
 
 ### Features
 1. Customization options such as background color, font, text size, etc.
@@ -14,7 +14,7 @@ SuperActivityToasts should be used wherever an Activity Context is available. Su
 5. SuperActivityToasts can have an OnClickListener attached to them.
 6. Touch to dismiss function.
 7. SuperActivityToasts are attached to the Activity's content, not the WindowManager.
-8. Four Types that include Toast, Button, Progress, and Progress Horizontal.
+8. Four variations.
 
 ### Examples
 To create a simple SuperActivityToast developers can create a new object.
