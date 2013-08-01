@@ -34,7 +34,7 @@ To style a SuperToast developers will have to create a new object.
  superToast.setBackgroundResource(SuperToast.BACKGROUND_BLUETRANSLUCENT);  
  superToast.setTextColor(Color.WHITE);  
  superToast.setTextSize(SuperToast.TEXTSIZE_MEDIUM);  
- superToast.setIconResource(R.drawable.icon_message, SuperToast.IconPosition.LEFT);
+ superToast.setIconResource(R.drawable.image, SuperToast.IconPosition.LEFT);
  superToast.setText("Hello world!");  
  superToast.show();  
 </code></pre>
