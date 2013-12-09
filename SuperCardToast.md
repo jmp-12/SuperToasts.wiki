@@ -23,30 +23,32 @@ To create a simple SuperCardToast developers have to create a new object and add
 
 Add this to the top of your Activity's layout.
 
-<pre  style="font-family:arial;font-size:12px;border:1px dashed #CCCCCC;width:99%;height:auto;overflow:auto;background:#f0f0f0;;background-image:URL(http://2.bp.blogspot.com/_z5ltvMQPaa8/SjJXr_U2YBI/AAAAAAAAAAM/46OqEP32CJ8/s320/codebg.gif);padding:0px;color:#000000;text-align:left;line-height:20px;"><code style="color:#000000;word-wrap:normal;"> &lt;LinearLayout  
+```xml
+<LinearLayout  
     android:id="@+id/card_container"  
     android:layout_width="match_parent"  
     android:layout_height="wrap_content"  
     android:background="#15000000"  
-    android:orientation="vertical" /&gt;  
-</code></pre>
+    android:orientation="vertical" />
+```
 
 Use this code.
 
-<pre  style="font-family:arial;font-size:12px;border:1px dashed #CCCCCC;width:99%;height:auto;overflow:auto;background:#f0f0f0;;background-image:URL(http://2.bp.blogspot.com/_z5ltvMQPaa8/SjJXr_U2YBI/AAAAAAAAAAM/46OqEP32CJ8/s320/codebg.gif);padding:0px;color:#000000;text-align:left;line-height:20px;"><code style="color:#000000;word-wrap:normal;"> SuperCardToast superCardToast = new SuperCardToast(this);    
+```java
+ SuperCardToast superCardToast = new SuperCardToast(this);    
  superCardToast.setText("Hello world!");  
  superCardToast.setDuration(SuperToast.DURATION_MEDIUM);  
  superCardToast.show();  
-</code></pre>
+```
 
+To style a SuperCardToast check out the following code.
 
-To style a SuperCardToast developers will have to create a new object.
-
-<pre  style="font-family:arial;font-size:12px;border:1px dashed #CCCCCC;width:99%;height:auto;overflow:auto;background:#f0f0f0;;background-image:URL(http://2.bp.blogspot.com/_z5ltvMQPaa8/SjJXr_U2YBI/AAAAAAAAAAM/46OqEP32CJ8/s320/codebg.gif);padding:0px;color:#000000;text-align:left;line-height:20px;"><code style="color:#000000;word-wrap:normal;"> SuperCardToast superCardToast = new SuperCardToast(this, Type.PROGRESS);   
+```java
+ SuperCardToast superCardToast = new SuperCardToast(this, Type.PROGRESS);   
  superCardToast.setProgressIndeterminate(true);  
  superCardToast.setBackgroundResource(SuperToast.BACKGROUND_GREYTRANSLUCENT);  
  superCardToast.setTextColor(Color.WHITE);  
  superCardToast.setTouchToDismiss(true);  
  superCardToast.setText("Hello world!");  
  superCardToast.show();  
-</code></pre>
+```
