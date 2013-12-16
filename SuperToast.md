@@ -15,26 +15,26 @@ Standard SuperToasts should be used where an Activity Context is not available.
 ### Examples
 To create a simple SuperToast developers can create a new object.
 
-<pre  style="font-family:arial;font-size:12px;border:1px dashed #CCCCCC;width:99%;height:auto;overflow:auto;background:#f0f0f0;;background-image:URL(http://2.bp.blogspot.com/_z5ltvMQPaa8/SjJXr_U2YBI/AAAAAAAAAAM/46OqEP32CJ8/s320/codebg.gif);padding:0px;color:#000000;text-align:left;line-height:20px;"><code style="color:#000000;word-wrap:normal;"> SuperToast superToast = new SuperToast(this);  
- superToast.setDuration(SuperToast.DURATION_LONG);  
- superToast.setText("Hello world!");  
- superToast.show();  
-</code></pre>
-
+```java
+SuperToast superToast = new SuperToast(this);  
+superToast.setDuration(SuperToast.Duration.LONG);  
+superToast.setText("Hello world!");  
+superToast.show();  
+```
 Developers can also use a static method.
 
-<pre  style="font-family:arial;font-size:12px;border:1px dashed #CCCCCC;width:99%;height:auto;overflow:auto;background:#f0f0f0;;background-image:URL(http://2.bp.blogspot.com/_z5ltvMQPaa8/SjJXr_U2YBI/AAAAAAAAAAM/46OqEP32CJ8/s320/codebg.gif);padding:0px;color:#000000;text-align:left;line-height:20px;"><code style="color:#000000;word-wrap:normal;"> SuperToast.createDarkSuperToast(this, "Hello world!", SuperToast.DURATION_LONG).show();  
-</code></pre>
-
+```java
+SuperToast.createDarkSuperToast(this, "Hello world!", SuperToast.Duration.LONG).show();  
+```
 To style a SuperToast developers will have to create a new object.
 
-<pre  style="font-family:arial;font-size:12px;border:1px dashed #CCCCCC;width:99%;height:auto;overflow:auto;background:#f0f0f0;;background-image:URL(http://2.bp.blogspot.com/_z5ltvMQPaa8/SjJXr_U2YBI/AAAAAAAAAAM/46OqEP32CJ8/s320/codebg.gif);padding:0px;color:#000000;text-align:left;line-height:20px;"><code style="color:#000000;word-wrap:normal;"> SuperToast superToast = new SuperToast(this);  
- superToast.setDuration(SuperToast.DURATION_LONG);  
- superToast.setAnimation(SuperToast.ANIMATION_FLYIN);  
- superToast.setBackgroundResource(SuperToast.BACKGROUND_BLUETRANSLUCENT);  
- superToast.setTextColor(Color.WHITE);  
- superToast.setTextSize(SuperToast.TEXTSIZE_MEDIUM);  
- superToast.setIconResource(R.drawable.image, SuperToast.IconPosition.LEFT);
- superToast.setText("Hello world!");  
- superToast.show();  
-</code></pre>
+```java
+SuperToast superToast = new SuperToast(this);  
+superToast.setDuration(SuperToast.Duration.LONG);  
+superToast.setAnimation(SuperToast.Animation.SCALE);   superToast.setBackgroundResource(SuperToast.Background.BLUE);  
+superToast.setTextColor(Color.WHITE);  
+superToast.setTextSize(SuperToast.TextSize.SMALL);  
+superToast.setIconResource(SuperToast.Icon.Dark.INFO, SuperToast.IconPosition.LEFT);
+superToast.setText("Hello world!");  
+superToast.show();  
+```
