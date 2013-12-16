@@ -42,7 +42,7 @@ superActivityToast.setBackgroundResource(SuperToast.Background.BLUE);
 superActivityToast.setTextColor(Color.WHITE);  
 superActivityToast.setTextSize(SuperToast.TextSize.Medium);  
 superActivityToast.setText("Hello world!");  
-superActivityToast.setIconResource(R.drawable.image, SuperToast.IconPosition.LEFT);
+superActivityToast.setIconResource(SuperToast.Icon.Dark.INFO, SuperToast.IconPosition.LEFT);
 superActivityToast.setTouchToDismiss(true);  
 superActivityToast.show();  
 ```
