@@ -21,7 +21,7 @@ SuperActivityToasts should be used wherever an Activity Context is available. Su
 To create a simple SuperActivityToast developers can create a new object.
 
 ```java
-SuperActivityToast superActivityToast = new SuperActivityToast(this);  
+SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this);  
 superActivityToast.setDuration(SuperToast.Duration.LONG);  
 superActivityToast.setText("Hello world!");  
 superActivityToast.show();  
@@ -29,12 +29,12 @@ superActivityToast.show();
 Developers can also use a static method.
 
 ```java
-SuperActivityToast.createDarkSuperActivityToast(this, "Hello world!", SuperToast.Duration.LONG).show();  
+SuperActivityToast.createDarkSuperActivityToast(Activity.this, "Hello world!", SuperToast.Duration.LONG).show();  
 ```
 To style a SuperActivityToast developers will have to create a new object.
 
 ```java
-SuperActivityToast superActivityToast = new SuperActivityToast(this, SuperToast.Type.STANDARD);  
+SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this, SuperToast.Type.STANDARD);  
 superActivityToast.setDuration(SuperToast.Duration.LONG);  
 superActivityToast.setShowAnimation(mShowAnimation);  
 superActivityToast.setDismissAnimation(mDismissAnimation);  
@@ -64,7 +64,7 @@ protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity);
 
-    SuperCardToast.onRestoreState(savedInstanceState, Activity.this);
+    SuperActivityToast.onRestoreState(savedInstanceState, Activity.this);
 
 }
 ```
