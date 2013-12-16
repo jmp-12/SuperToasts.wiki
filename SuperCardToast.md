@@ -35,22 +35,22 @@ Add this to the top of your Activity's layout.
 Use this code.
 
 ```java
- SuperCardToast superCardToast = new SuperCardToast(Activity.this);    
- superCardToast.setText("Hello world!");  
- superCardToast.setDuration(SuperToast.Duration.LONG);  
- superCardToast.show();  
+SuperCardToast superCardToast = new SuperCardToast(Activity.this);    
+superCardToast.setText("Hello world!");  
+superCardToast.setDuration(SuperToast.Duration.LONG);  
+superCardToast.show();  
 ```
 
 To style a SuperCardToast check out the following code.
 
 ```java
- SuperCardToast superCardToast = new SuperCardToast(Activity.this, Type.PROGRESS);   
- superCardToast.setProgressIndeterminate(true);  
- superCardToast.setBackgroundResource(SuperToast.Background.BLACK);  
- superCardToast.setTextColor(Color.WHITE);  
- superCardToast.setTouchToDismiss(true);  
- superCardToast.setText("Hello world!");  
- superCardToast.show();  
+SuperCardToast superCardToast = new SuperCardToast(Activity.this, Type.PROGRESS);   
+superCardToast.setProgressIndeterminate(true);  
+superCardToast.setBackgroundResource(SuperToast.Background.BLACK);  
+superCardToast.setTextColor(Color.WHITE);  
+superCardToast.setTouchToDismiss(true);  
+superCardToast.setText("Hello world!");  
+superCardToast.show();  
 ```
 
 ### Orientation change support
