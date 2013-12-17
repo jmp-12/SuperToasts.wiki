@@ -19,9 +19,7 @@ SuperCardToasts can be used virtually anywhere for any reason. There are four ty
 10. Orientation change support
 
 ### Examples
-To create a simple SuperCardToast developers have to create a new object and add a LinearLayout to the calling Activity's XML layout.
-
-Add this to the top of your Activity's layout.
+To create a new SuperCardToast use the code posted below and add the following LinearLayout to the calling Activity's XML layout. SuperCardToasts look even better when this LinearLayout has the same background as the ActionBar!
 
 ```xml
 <LinearLayout  
@@ -32,8 +30,6 @@ Add this to the top of your Activity's layout.
     android:orientation="vertical" />
 ```
 
-Use this code.
-
 ```java
 SuperCardToast superCardToast = new SuperCardToast(Activity.this);    
 superCardToast.setText("Hello world!");  
@@ -41,8 +37,7 @@ superCardToast.setDuration(SuperToast.Duration.LONG);
 superCardToast.show();  
 ```
 
-To style a SuperCardToast check out the following code.
-
+If you want to style a SuperCardToast you will have to create a new SuperCardToast and modify it through the various methods provided.
 ```java
 SuperCardToast superCardToast = new SuperCardToast(Activity.this, Type.PROGRESS);   
 superCardToast.setProgressIndeterminate(true);  
@@ -75,3 +70,9 @@ protected void onCreate(Bundle savedInstanceState) {
 
 }
 ```
+
+### Important notes
+
+* The LinearLayout should be added to an Activity's layout. When using Fragments in an Activity put the LinearLayout above the Fragment's container.
+
+* SuperCardToasts can be called from Fragments by using getActivity() as a Context provided that the LinearLayout exists in the parent Activity's layout.
