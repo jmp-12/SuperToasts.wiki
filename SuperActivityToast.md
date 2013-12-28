@@ -1,52 +1,85 @@
 # SuperActivityToasts
 
-### Introduction
-SuperActivityToasts are made to replace stock Android Toasts that are used in an Activity Context. SuperActivityToasts can NOT be used in a non-Activity Context.
+## Introduction
+SuperActivityToasts are made to replace stock Android Toasts that are used in an Activity Context. 
 
-### Usage
-SuperActivityToasts should be used wherever an Activity Context is available. SuperActivityToasts attach themselves to the Activity's content meaning that the SuperActivityToast will not linger from screen to screen. When the Activity's content gets destroyed the SuperActivityToast gets destroyed along with it, eliminating out of context messages. There are four types of SuperActivityToasts: STANDARD, BUTTON, PROGRESS, and PROGRESS_HORIZONTAL. 
+## Usage
+SuperActivityToasts should be used wherever an Activity context is available. <br>
+SuperActivityToasts can **NOT** be used in a non-Activity context.
 
-### Features
-1. Customization options such as background color, font, text size, etc.
+## Purpose
+SuperActivityToasts attach themselves to the activity's content and will not linger from activity to activity. <br>
+SuperActivityToasts can have buttons, progressbars, and icons. 
+
+## Features
+1. Customization options such as background color, font, text size, animation etc.
 2. Duration can be any millisecond value.
-3. Developers can choose between any animation. 
-4. An Image can be displayed along with the SuperActivityToast.
-5. SuperActivityToasts can have an OnClickListener attached to them.
-6. Touch to dismiss function.
-7. SuperActivityToasts are attached to the Activity's content, not the WindowManager.
-8. Four variations.
-9. Orientation change support
+3. An icon can be displayed along with the SuperActivityToast.
+4. SuperActivityToasts can recieve onClick() events.
+5. Touch to dismiss function.
+6. Four variations.
+7. Orientation change support
 
 ### Examples
-To create a new SuperActivityToast use the code posted below.
-
+##### A simple SuperActivityToast displaying the text "Hello world!"
 ```java
-SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this);  
-superActivityToast.setDuration(SuperToast.Duration.LONG);  
-superActivityToast.setText("Hello world!");  
-superActivityToast.show();  
+SuperActivityToast.createSuperActivityToast(Activity.this, "Hello world!", SuperToast.Duration.LONG).show();
 ```
-You can also use a static method to create and show a SuperActivityToast.
+<br>
 
+##### A **light** theme SuperActivityToast displaying the text "Hello world!" with a different animation
 ```java
-SuperActivityToast.createDarkSuperActivityToast(Activity.this, "Hello world!", SuperToast.Duration.LONG).show();  
+SuperActivityToast.createLightSuperActivityToast(Activity.this, "Hello world!", SuperToast.Duration.LONG, SuperToast.Animations.FLYIN).show();
 ```
-If you want to style a SuperActivityToast you will have to create a new SuperActivityToast and modify it through the various methods provided.
+<br>
 
+##### A SuperActivityToast displaying the text "Hello world!" with a different background, text color, and will dismiss if the user touches it.
 ```java
-SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this, SuperToast.Type.STANDARD);  
-superActivityToast.setDuration(SuperToast.Duration.LONG);  
-superActivityToast.setShowAnimation(mShowAnimation);  
-superActivityToast.setDismissAnimation(mDismissAnimation);  
-superActivityToast.setBackgroundResource(SuperToast.Background.BLUE);  
-superActivityToast.setTextColor(Color.WHITE);  
-superActivityToast.setTextSize(SuperToast.TextSize.Medium);  
-superActivityToast.setText("Hello world!");  
-superActivityToast.setIconResource(SuperToast.Icon.Dark.INFO, SuperToast.IconPosition.LEFT);
-superActivityToast.setTouchToDismiss(true);  
-superActivityToast.show();  
+SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this);
+superActivityToast.setText("Hello world!");
+superActivityToast.setDuration(SuperToast.Duration.LONG);
+superActivityToast.setBackgroundResource(SuperToast.Background.TRANSLUCENT_PURPLE);
+superActivityToast.setTextColor(Color.WHITE);
+superActivityToast.setTouchToDismiss(true);
+superActivityToast.show();
 ```
-### Orientation change support
+<br>
+
+##### A SuperActivityToast displaying the text "Hello world!" with a button (resembles undobar in Gmail app)
+```java
+SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this, SuperToast.Type.BUTTON);
+superActivityToast.setText("Hello world!");
+superActivityToast.setDuration(SuperToast.Duration.LONG);
+superActivityToast.setOnToastButtonClickListener(onToastButtonClickListenerHolder);
+superActivityToast.setButtonText("CLICK");
+superActivityToast.setButtonResource(SuperToast.Icon.Dark.EXIT);
+superActivityToast.show();
+```
+The onToastButtonClickListenerHolder should be defined in your activity as follows. <br>
+Use different tags for different listeners, the tags are used for orientation changes
+```java
+OnToastButtonClickListenerHolder onToastButtonClickListenerHolder =
+        new OnToastButtonClickListenerHolder("superactivitytoast_1", new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                Log.i(TAG, "On Click!");
+
+            }
+        });
+```
+<br>
+
+##### An indeterminate SuperActivityToast displaying the text "Hello world!" with an indeterminate progressbar.
+```java
+SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this, SuperToast.Type.PROGRESS);
+superActivityToast.setText("Hello world!");
+superActivityToast.setIndeterminate(true);
+superActivityToast.setProgressIndeterminate(true);
+superActivityToast.show();
+```
+
+## Orientation change support
 To have SuperActivityToasts retain themselves on orientation change add this code to your Activity
 ```java
   @Override
@@ -57,14 +90,30 @@ To have SuperActivityToasts retain themselves on orientation change add this cod
 
   }
 ```
-And add the restore method to the onCreate of your Activity.
+And add the restore method to the onCreate of your Activity. <br>
+**Note**: This only has to be done like this when you are using OnClickListeners and OnToastDismissListeners. If you are not using any listeners than using SuperActivityToast.onRestoreState(Activity.this, savedInstanceState); is fine for any android version. 
 ```java
 @Override
 protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity);
 
-    SuperActivityToast.onRestoreState(savedInstanceState, Activity.this);
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) {
 
+            SuperActivityToast.onRestoreState(Activity.this, savedInstanceState);
+
+        } else {
+
+            List<OnToastButtonClickListenerHolder> onToastButtonClickListenerHolders = new ArrayList<OnToastButtonClickListenerHolder>();
+            onToastButtonClickListenerHolders.add(onToastButtonClickListenerHolderOne);
+            onToastButtonClickListenerHolders.add(onToastButtonClickListenerHolderTwo);
+
+            List<OnToastDismissListenerHolder> onToastDismissListenerHolders = new ArrayList<OnToastDismissListenerHolder>();
+            onToastDismissListenerHolders.add(OnToastDismissListenerHolderOne);
+
+
+            SuperActivityToast.onRestoreState(Activity.this, savedInstanceState, onToastButtonClickListenerHolders, onToastDismissListenerHolders);   
+            
+        }
 }
 ```
