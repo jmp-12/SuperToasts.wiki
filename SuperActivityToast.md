@@ -91,7 +91,7 @@ To have SuperActivityToasts retain themselves on orientation change add this cod
   }
 ```
 And add the restore method to the onCreate of your Activity. <br>
-**Note**: This only has to be done like this when you are using OnClickListeners and OnToastDismissListeners. If you are not using any listeners than using SuperActivityToast.onRestoreState(Activity.this, savedInstanceState); is fine for any android version. 
+**Note**: This only has to be done like this when you are using OnClickListeners and OnToastDismissListeners. If you are **not** using any listeners than using SuperActivityToast.onRestoreState(Activity.this, savedInstanceState); is fine for any android version. 
 ```java
 @Override
 protected void onCreate(Bundle savedInstanceState) {
