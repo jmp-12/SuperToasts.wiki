@@ -1,26 +1,27 @@
-# SuperCardToast
+# SuperCardToasts
 
-### Introduction
+##Introduction
 SuperCardToasts are made to augment the stock Android Toast class. The idea for this SuperToast came from Benjamin Weiss's [Crouton library](https://github.com/keyboardsurfer/Crouton). 
 
-### Usage
-SuperCardToasts can be used virtually anywhere for any reason. There are four types of SuperCardToasts: STANDARD, BUTTON, PROGRESS, and PROGRESS_HORIZONTAL. 
+## Usage
+SuperCardToasts should be used wherever an Activity context is available. <br>
+SuperCardToasts can **NOT** be used in a non-Activity context.
+
+## Purpose
+SuperCardToasts offer a new way of showing toast messages. <br>
+SuperCardToasts attach themselves to the activity's content and will not linger from activity to activity. <br>
+SuperCardToasts can have buttons, progressbars, and icons. 
 
 ### Features
-1. Customization options such as background color, font, text size, etc.
-2. Four variations.
-3. SuperCardToasts are stackable.
-4. Swipe to dismiss option.
-5. Touch to dismiss option.
-6. OnClickListener can be attached.
-7. Is not attached on top of Activity's existing content.
-8. Is attached above the Activity's content. 
-9. Duration can be any millisecond value.
-10. Orientation change support
+1. Customization options such as background color, font, text size, animations etc.
+2. SuperCardToasts are stackable.
+3. Swipe/touch to dismiss options.
+4. Does not hide any of the activity's existing content.
+5. Duration can be any millisecond value.
+6. Orientation change support
 
 ### Examples
-To create a new SuperCardToast use the code posted below and add the following LinearLayout to the calling Activity's XML layout. SuperCardToasts look even better when this LinearLayout has the same background as the ActionBar!
-
+You **must** place this layout in the top of your activity's layout. This is where SuperCardToasts will be shown. If you are using fragments you should put this in the top of your host activity's layout. 
 ```xml
 <LinearLayout  
     android:id="@+id/card_container"  
@@ -29,26 +30,64 @@ To create a new SuperCardToast use the code posted below and add the following L
     android:background="#15000000"  
     android:orientation="vertical" />
 ```
+<br>
 
+##### A simple SuperCardToast displaying the text "Hello world!".
 ```java
-SuperCardToast superCardToast = new SuperCardToast(Activity.this);    
-superCardToast.setText("Hello world!");  
-superCardToast.setDuration(SuperToast.Duration.LONG);  
-superCardToast.show();  
+SuperCardToast superCardToast = new SuperCardToast(Activity.this);
+superCardToast.setText("Hello world!");
+superCardToast.setDuration(SuperToast.Duration.LONG);
+superCardToast.show();
+```
+<br>
+
+##### A SuperCardToast displaying the text "Hello world!" with a different background, text color, and will dismiss if the user swipes it.
+```java
+SuperCardToast superCardToast = new SuperCardToast(Activity.this);
+superCardToast.setText("Hello world!");
+superCardToast.setDuration(SuperToast.Duration.LONG);
+superCardToast.setBackgroundResource(SuperToast.Background.TRANSLUCENT_PURPLE);
+superCardToast.setTextColor(Color.WHITE);
+superCardToast.setSwipeToDismiss(true);
+superCardToast.show();
+```
+<br>
+
+##### A SuperCardToast displaying the text "Hello world!" with a button
+```java
+SuperCardToast superCardToast = new SuperCardToast(Activity.this, SuperToast.Type.BUTTON);
+superCardToast.setText("Hello world!");
+superCardToast.setDuration(SuperToast.Duration.LONG);
+superCardToast.setOnToastButtonClickListener(onToastButtonClickListenerHolder);
+superCardToast.setButtonText("CLICK");
+superCardToast.setButtonResource(SuperToast.Icon.Dark.EXIT);
+superCardToast.show();
+```
+The onToastButtonClickListenerHolder should be defined in your activity as follows. <br>
+Use different tags for different listeners, the tags are used for orientation changes
+```java
+OnToastButtonClickListenerHolder onToastButtonClickListenerHolder =
+        new OnToastButtonClickListenerHolder("supercardtoast_1", new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                Log.i(TAG, "On Click!");
+
+            }
+        });
+```
+<br>
+
+##### An indeterminate SuperCardToast displaying the text "Hello world!" with an indeterminate progressbar.
+```java
+SuperCardToast superCardToast = new SuperCardToast(Activity.this, SuperToast.Type.PROGRESS);
+superCardToast.setText("Hello world!");
+superCardToast.setIndeterminate(true);
+superCardToast.setProgressIndeterminate(true);
+superCardToast.show();
 ```
 
-If you want to style a SuperCardToast you will have to create a new SuperCardToast and modify it through the various methods provided.
-```java
-SuperCardToast superCardToast = new SuperCardToast(Activity.this, Type.PROGRESS);   
-superCardToast.setProgressIndeterminate(true);  
-superCardToast.setBackgroundResource(SuperToast.Background.BLACK);  
-superCardToast.setTextColor(Color.WHITE);  
-superCardToast.setTouchToDismiss(true);  
-superCardToast.setText("Hello world!");  
-superCardToast.show();  
-```
-
-### Orientation change support
+## Orientation change support
 To have SuperCardToasts retain themselves on orientation change add this code to your Activity
 ```java
   @Override
@@ -59,20 +98,30 @@ To have SuperCardToasts retain themselves on orientation change add this code to
 
   }
 ```
-And add the restore method to the onCreate of your Activity.
+And add the restore method to the onCreate of your Activity. <br>
+**Note**: This only has to be done like this when you are using OnClickListeners and OnToastDismissListeners. If you are **not** using any listeners than using SuperCardToast.onRestoreState(Activity.this, savedInstanceState); is fine for any android version. 
 ```java
 @Override
 protected void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity);
 
-    SuperCardToast.onRestoreState(savedInstanceState, Activity.this);
+        if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.HONEYCOMB) {
 
+            SuperCardToast.onRestoreState(Activity.this, savedInstanceState);
+
+        } else {
+
+            List<OnToastButtonClickListenerHolder> onToastButtonClickListenerHolders = new ArrayList<OnToastButtonClickListenerHolder>();
+            onToastButtonClickListenerHolders.add(onToastButtonClickListenerHolderOne);
+            onToastButtonClickListenerHolders.add(onToastButtonClickListenerHolderTwo);
+
+            List<OnToastDismissListenerHolder> onToastDismissListenerHolders = new ArrayList<OnToastDismissListenerHolder>();
+            onToastDismissListenerHolders.add(OnToastDismissListenerHolderOne);
+
+
+            SuperCardToast.onRestoreState(Activity.this, savedInstanceState, onToastButtonClickListenerHolders, onToastDismissListenerHolders);   
+            
+        }
 }
 ```
-
-### Important notes
-
-* The LinearLayout should be added to an Activity's layout. When using Fragments in an Activity put the LinearLayout above the Fragment's container.
-
-* SuperCardToasts can be called from Fragments by using getActivity() as a Context provided that the LinearLayout exists in the parent Activity's layout.
