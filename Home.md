@@ -8,4 +8,4 @@ This class mimics the stock Android Toast class. These can be called from Servic
 This class mimics the stock Android Toast class with the exception that it must be bound to an Activity.
 
 ###[SuperCardToast](https://github.com/JohnPersano/Supertoasts/wiki/SuperCardToast)
-This class resembles the Crouton library and must be bound to an Activity.
+This class resembles the [Crouton](https://github.com/keyboardsurfer/Crouton) library and must be bound to an Activity.
