@@ -4,7 +4,10 @@
 Standard SuperToasts are made to replace stock Android Toasts. SuperToasts can be created from a non-Activity Context. 
 
 ### Usage
-Standard SuperToasts should be used where an Activity Context is not available. 
+SuperToasts should be used where an Activity Context is not available. 
+
+### Purpose
+SuperToasts have many customization options that are not available in the stock Android toast class. 
 
 ### Features
 1. Customization options such as background color, font, text size, animation etc.
