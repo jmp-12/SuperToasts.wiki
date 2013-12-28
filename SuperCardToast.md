@@ -21,7 +21,7 @@ SuperCardToasts can have buttons, progressbars, and icons.
 6. Orientation change support
 
 ### Examples
-You **must** place this layout in the top of your activity's layout. This is where SuperCardToasts will be shown. If you are using fragments you should put this in the top of your host activity's layout. 
+You **must** place this layout in the top of your activity's layout. This is where SuperCardToasts will be shown. If you are using fragments you should put this in the top of your host activity's layout. Try setting the background color of this layout to match your actionbar.
 ```xml
 <LinearLayout  
     android:id="@+id/card_container"  
