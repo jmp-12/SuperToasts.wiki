@@ -7,34 +7,37 @@ Standard SuperToasts are made to replace stock Android Toasts. SuperToasts can b
 Standard SuperToasts should be used where an Activity Context is not available. 
 
 ### Features
-1. Customization options such as background color, font, text size, etc.
+1. Customization options such as background color, font, text size, animation etc.
 2. Duration can be any millisecond value.
-3. Developers can choose between four Android system Animations. 
-4. An Image can be displayed along with the SuperToast.
+3. An icon can be displayed along with the SuperToast.
 
 ### Examples
-To create a simple SuperToast developers can create a new object.
-
+A simple SuperToast displaying the text "Hello world!"
 ```java
-SuperToast superToast = new SuperToast(this);  
-superToast.setDuration(SuperToast.Duration.LONG);  
-superToast.setText("Hello world!");  
-superToast.show();  
+SuperToast.createSuperToast(this, "Hello world!", SuperToast.Duration.LONG).show();  
 ```
-Developers can also use a static method.
 
+A light theme SuperToast displaying the text "Hello world!" with a different animation
 ```java
-SuperToast.createDarkSuperToast(this, "Hello world!", SuperToast.Duration.LONG).show();  
+SuperToast.createLightSuperToast(this, "Hello world!", SuperToast.Duration.LONG, SuperToast.Animations.SCALE).show();  
 ```
-To style a SuperToast developers will have to create a new object.
 
+A SuperToast displaying the text "Hello world!" with a different animation, background, and text color. 
 ```java
-SuperToast superToast = new SuperToast(this);  
-superToast.setDuration(SuperToast.Duration.LONG);  
-superToast.setAnimation(SuperToast.Animation.SCALE);   superToast.setBackgroundResource(SuperToast.Background.BLUE);  
-superToast.setTextColor(Color.WHITE);  
-superToast.setTextSize(SuperToast.TextSize.SMALL);  
+SuperToast superToast = new SuperToast(this);
+superToast.setDuration(SuperToast.Duration.LONG);
+superToast.setText("Hello world!");
+superToast.setAnimations(SuperToast.Animations.SCALE);
+superToast.setBackgroundResource(SuperToast.Background.TRANSLUCENT_GREEN);
+superToast.setTextColor(Color.WHITE);
+superToast.show(); 
+```
+
+A SuperToast displaying the text "Hello world!" with an icon.
+```java
+SuperToast superToast = new SuperToast(this);
+superToast.setDuration(SuperToast.Duration.LONG);
+superToast.setText("Hello world!");
 superToast.setIconResource(SuperToast.Icon.Dark.INFO, SuperToast.IconPosition.LEFT);
-superToast.setText("Hello world!");  
-superToast.show();  
+superToast.show(); 
 ```
