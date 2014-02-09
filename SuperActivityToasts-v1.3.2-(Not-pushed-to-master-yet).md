@@ -1,5 +1,4 @@
-# SuperActivityToasts
-
+![Screenshot](http://i1016.photobucket.com/albums/af284/Turbopwned/Android%20Screenshots/supertoasts_superactivitytoast_screenshot_framed.png)
 ## Introduction
 SuperActivityToasts are made to replace stock Android Toasts that are used in an Activity Context. 
 
