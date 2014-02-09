@@ -29,7 +29,7 @@ SuperActivityToast.createSuperActivityToast(Activity.this, "Hello world!", Super
 
 ##### A blue styled SuperActivityToast displaying the text "Hello world!" with a different animation
 ```java
-SuperActivityToast.createSuperActivityToast(ExampleUndoBar.this, "Hello world!",
+SuperActivityToast.createSuperActivityToast(Activity.this, "Hello world!",
     SuperToast.Duration.SHORT, Style.getStyle(Style.BLUE, SuperToast.Animations.FLYIN)).show();
 ```
 <br>
@@ -66,7 +66,7 @@ superActivityToast.setOnClickWrapper(onClickWrapper);
 superActivityToast.show();
 ```
 To use the button in BUTTON type SuperActivityToasts, define an OnClickWrapper somewhere in your Activity. <br>
-The first parameter is a string tag unique to this OnClickWrapper, the second parameter is the OnClickLisntener.
+The first parameter is a string tag unique to this OnClickWrapper, the second parameter is the OnClickListener.
 ```java
 OnClickWrapper onClickWrapper = new OnClickWrapper("superactivitytoast", new View.OnClickListener() {
 
