@@ -1,5 +1,4 @@
-### SuperToasts library wiki.
-Welcome to the SuperToasts library Wiki!
+### Welcome to the SuperToasts library Wiki!
 
 ###[SuperToast](https://github.com/JohnPersano/Supertoasts/wiki/SuperToast)
 This class mimics the stock Android Toast class. These can be called from Services, Broadcast Receivers, etc.
