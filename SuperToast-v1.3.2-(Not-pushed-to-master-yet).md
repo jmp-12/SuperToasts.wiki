@@ -1,5 +1,4 @@
-# Standard SuperToasts
-
+![Screenshot](http://i1016.photobucket.com/albums/af284/Turbopwned/Android%20Screenshots/supertoasts_supertoast_screenshot_framed.png)
 ## Introduction
 Standard SuperToasts are made to replace stock Android Toasts. SuperToasts can be created from a non-Activity Context. 
 
