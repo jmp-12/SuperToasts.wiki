@@ -1,5 +1,3 @@
-# SuperCardToasts
-
 ![Screenshot](http://i1016.photobucket.com/albums/af284/Turbopwned/Android%20Screenshots/supertoasts_supercardtoast_screenshot_framed.png)
 
 ##Introduction
