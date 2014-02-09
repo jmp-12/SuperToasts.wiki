@@ -1,5 +1,7 @@
 # SuperCardToasts
 
+![Screenshot](http://i1016.photobucket.com/albums/af284/Turbopwned/Android%20Screenshots/supertoasts_supercardtoast_screenshot_framed.png)
+
 ##Introduction
 SuperCardToasts are made to augment the stock Android Toast class. The idea for this SuperToast came from Benjamin Weiss's [Crouton library](https://github.com/keyboardsurfer/Crouton). 
 
