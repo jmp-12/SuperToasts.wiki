@@ -82,7 +82,9 @@ OnClickWrapper onClickWrapper = new OnClickWrapper("superactivitytoast", new Vie
 
 ## Orientation change support
 To have SuperActivityToasts retain themselves on orientation change add this code to your Activity. <br>
-**NOTE**: If you do not call SuperActivityToast.onSaveState(); you may have lingering SuperActivityToasts when a new Activity is started on top of a showing SuperActivityToast.
+#### Important!
+If you do not call SuperActivityToast.onSaveState() you may have lingering SuperActivityToasts when a new Activity is started on top of a showing SuperActivityToast.
+``` java
 @Override
 public void onSaveInstanceState(Bundle outState) {
     super.onSaveInstanceState(outState);
