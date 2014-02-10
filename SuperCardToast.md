@@ -96,6 +96,8 @@ OnClickWrapper onClickWrapper = new OnClickWrapper("supercardtoast", new View.On
 
 ## Orientation change support
 To have SuperCardToasts retain themselves on orientation change add this code to your Activity.
+#### Important!
+If you do not call SuperCardToast.onSaveState() you may have lingering SuperCardToasts when a new Activity is started on top of a showing SuperCardToast.
 ```java
 @Override
 public void onSaveInstanceState(Bundle outState) {
