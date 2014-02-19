@@ -32,6 +32,6 @@ SuperToast.createSuperToast(this, "Hello world!", SuperToast.Duration.LONG,
 SuperToast superToast = new SuperToast(this);
 superToast.setDuration(SuperToast.Duration.LONG);
 superToast.setText("Hello world!");
-superToast.setIconResource(SuperToast.Icon.Dark.INFO, SuperToast.IconPosition.LEFT);
+superToast.setIcon(SuperToast.Icon.Dark.INFO, SuperToast.IconPosition.LEFT);
 superToast.show(); 
 ```
