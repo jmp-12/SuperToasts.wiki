@@ -70,7 +70,7 @@ The first parameter is a string tag unique to this OnClickWrapper, the second pa
 OnClickWrapper onClickWrapper = new OnClickWrapper("superactivitytoast", new SuperToast.OnClickListener() {
 
     @Override
-    public void onClick(View view) {
+    public void onClick(View view, Parcelable token) {
 
         /** On click event */
 
