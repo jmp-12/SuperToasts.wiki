@@ -22,13 +22,13 @@ SuperActivityToasts can have buttons, progressbars, and icons.
 ## Examples
 ##### A simple SuperActivityToast displaying the text "Hello world!"
 ```java
-SuperActivityToast.createSuperActivityToast(Activity.this, "Hello world!", SuperToast.Duration.LONG).show();
+SuperActivityToast.create(Activity.this, "Hello world!", SuperToast.Duration.LONG).show();
 ```
 <br>
 
 ##### A blue styled SuperActivityToast displaying the text "Hello world!" with a different animation
 ```java
-SuperActivityToast.createSuperActivityToast(Activity.this, "Hello world!",
+SuperActivityToast.create(Activity.this, "Hello world!",
     SuperToast.Duration.SHORT, Style.getStyle(Style.BLUE, SuperToast.Animations.FLYIN)).show();
 ```
 <br>
@@ -38,7 +38,7 @@ SuperActivityToast.createSuperActivityToast(Activity.this, "Hello world!",
 SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this);
 superActivityToast.setText("Hello world!");
 superActivityToast.setDuration(SuperToast.Duration.LONG);
-superActivityToast.setBackgroundResource(SuperToast.Background.TRANSLUCENT_PURPLE);
+superActivityToast.setBackgroundResource(SuperToast.Background.PURPLE);
 superActivityToast.setTextColor(Color.WHITE);
 superActivityToast.setTouchToDismiss(true);
 superActivityToast.show();
@@ -67,7 +67,7 @@ superActivityToast.show();
 To use the button in BUTTON type SuperActivityToasts, define an OnClickWrapper somewhere in your Activity. <br>
 The first parameter is a string tag unique to this OnClickWrapper, the second parameter is the OnClickListener.
 ```java
-OnClickWrapper onClickWrapper = new OnClickWrapper("superactivitytoast", new View.OnClickListener() {
+OnClickWrapper onClickWrapper = new OnClickWrapper("superactivitytoast", new SuperToast.OnClickListener() {
 
     @Override
     public void onClick(View view) {
