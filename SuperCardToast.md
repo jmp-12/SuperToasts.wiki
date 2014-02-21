@@ -52,7 +52,7 @@ SuperCardToast.createSuperCardToast(Playground.this, "Hello world!", SuperToast.
 SuperCardToast superCardToast = new SuperCardToast(Activity.this);
 superCardToast.setText("Hello world!");
 superCardToast.setDuration(SuperToast.Duration.LONG);
-superCardToast.setBackgroundResource(SuperToast.Background.TRANSLUCENT_PURPLE);
+superCardToast.setBackgroundResource(SuperToast.Background.PURPLE);
 superCardToast.setTextColor(Color.WHITE);
 superCardToast.setSwipeToDismiss(true);
 superCardToast.show();
@@ -81,10 +81,10 @@ superCardToast.show();
 To use the button in BUTTON type SuperCardToasts, define an OnClickWrapper somewhere in your Activity. <br>
 The first parameter is a string tag unique to this OnClickWrapper, the second parameter is the OnClickListener.
 ```java
-OnClickWrapper onClickWrapper = new OnClickWrapper("supercardtoast", new View.OnClickListener() {
+OnClickWrapper onClickWrapper = new OnClickWrapper("supercardtoast", new SuperToast.OnClickListener() {
 
     @Override
-    public void onClick(View view) {
+    public void onClick(View view, Parcelable token) {
 
         /** On click event */
 
