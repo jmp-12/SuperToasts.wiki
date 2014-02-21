@@ -16,13 +16,13 @@ SuperToasts have many customization options that are not available in the stock 
 ## Examples
 ##### A simple SuperToast displaying the text "Hello world!"
 ```java
-SuperToast.createSuperToast(this, "Hello world!", SuperToast.Duration.LONG).show();  
+SuperToast.create(this, "Hello world!", SuperToast.Duration.LONG).show();  
 ```
 <br>
 
 ##### A green styled SuperToast displaying the text "Hello world!" with a different animation
 ```java
-SuperToast.createSuperToast(this, "Hello world!", SuperToast.Duration.LONG, 
+SuperToast.create(this, "Hello world!", SuperToast.Duration.LONG, 
     Style.getStyle(Style.GREEN, SuperToast.Animations.FLYIN)).show();
 ```
 <br>
