@@ -57,7 +57,7 @@ superActivityToast.show();
 
 ##### A SuperActivityToast displaying the text "Hello world!" with a button (resembles undobar in Gmail app)
 ```java
-SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this, SuperToast.Type.BUTTON));
+SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this, SuperToast.Type.BUTTON);
 superActivityToast.setDuration(SuperToast.Duration.EXTRA_LONG);
 superActivityToast.setText("Some action performed.");
 superActivityToast.setButtonIcon(SuperToast.Icon.Dark.UNDO, "UNDO");
