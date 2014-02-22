@@ -34,13 +34,13 @@ You **must** place this layout in the top of your activity's layout. This is whe
 
 ##### A simple SuperCardToast displaying the text "Hello world!".
 ```java
-SuperCardToast.createSuperCardToast(Activity.this, "Hello world!", SuperToast.Duration.LONG).show();
+SuperCardToast.create(Activity.this, "Hello world!", SuperToast.Duration.LONG).show();
 ```
 <br>
 
 ##### A blue styled SuperCardToast displaying the text "Hello world!" with a different animation.
 ```java
-SuperCardToast.createSuperCardToast(Playground.this, "Hello world!", SuperToast.Duration.SHORT,
+SuperCardToast.create(Playground.this, "Hello world!", SuperToast.Duration.SHORT,
     Style.getStyle(Style.BLUE, SuperToast.Animations.FLYIN)).show();
 ```
 <br>
