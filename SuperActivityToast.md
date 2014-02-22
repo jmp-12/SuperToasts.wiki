@@ -118,7 +118,9 @@ OnClickWrapper onClickWrapper = new OnClickWrapper("superactivitytoast", new Sup
 To have SuperActivityToasts retain themselves on orientation change you must implement the following code.
 
 ## Save state 
-**IMPORTANT:** If you do not call SuperActivityToast.onSaveState() you may have lingering SuperActivityToasts when a new Activity is started on top of a showing SuperActivityToast. <br>
+**IMPORTANT:** If you do not call this method you may have lingering SuperActivityToasts when a new Activity is started on top of a showing SuperActivityToast.
+
+<br>
 
 Add the following to your Activity, this will save the SuperActivityToast that is showing along with any others in the queue.
 ``` java
@@ -130,12 +132,20 @@ public void onSaveInstanceState(Bundle outState) {
 
 }
 ```
-Also, add this restore method to the onCreate of your Activity if you are **NOT** using any OnClickWrappers/OnDismissWrapers. <br>
+
+## Restore state
+**IMPORTANT:** If you have used any OnClickWrappers or OnDismissWrappers you must use the second method. 
+
+<br>
+ 
+Add this restore method to the onCreate of your Activity, this will recreate and show any SuperActivityToasts showing or pending before the orientation change. <br>
 ```java
 SuperActivityToast.onRestoreState(Activity.this, savedInstanceState);
 ```
-If you **ARE** using any OnClickWrappers/OnDismissWrapers you must use the following code instead. <br>
-The Wrappers object helps to reattach any OnClickWrappers/OnDismissWrapers on orientation change so any OnClickWrappers/OnDismissWrapers used must be added to it. 
+
+<br>
+
+If you are using any OnClickWrappers or OnDismissWrapers you must create a new Wrappers object, add any OnClickWrappers or OnDismissWrapers you used to the Wrappers object, and pass the Wrappers object as a parameter. This reattaches them to the appropriate SuperActivityToasts. <br>
 ```java
 Wrappers wrappers = new Wrappers();
 wrappers.add(onClickWrapper);
