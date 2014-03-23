@@ -100,7 +100,7 @@ To have SuperCardToasts retain themselves on orientation change add this code to
 If you do not call SuperCardToast.onSaveState() you may have lingering SuperCardToasts when a new Activity is started on top of a showing SuperCardToast.
 ```java
 @Override
-public void onSaveInstanceState(Bundle outState) {
+protected void onSaveInstanceState(Bundle outState) {
     super.onSaveInstanceState(outState);
 
     SuperCardToast.onSaveState(outState);
@@ -109,7 +109,7 @@ public void onSaveInstanceState(Bundle outState) {
 ```
 Also, add this restore method to the onCreate of your Activity if you are **NOT** using any OnClickWrappers/OnDismissWrapers. <br>
 ```java
-SuperCardToast.onRestoreState(Activity.this, savedInstanceState);
+SuperCardToast.onRestoreState(savedInstanceState, Activity.this);
 ```
 If you **ARE** using any OnClickWrappers/OnDismissWrapers you must use the following code instead. <br>
 The Wrappers object helps to reattach any OnClickWrappers/OnDismissWrapers on orientation change so any OnClickWrappers/OnDismissWrapers used must be added to it. 
