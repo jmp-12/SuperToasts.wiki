@@ -125,7 +125,7 @@ To have SuperActivityToasts retain themselves on orientation change you must imp
 Add the following to your Activity, this will save the SuperActivityToast that is showing along with any others in the queue.
 ``` java
 @Override
-public void onSaveInstanceState(Bundle outState) {
+protected void onSaveInstanceState(Bundle outState) {
     super.onSaveInstanceState(outState);
 
     SuperActivityToast.onSaveState(outState);
@@ -140,7 +140,7 @@ public void onSaveInstanceState(Bundle outState) {
  
 Add this restore method to the onCreate of your Activity, this will recreate and show any SuperActivityToasts showing or pending before the orientation change. <br>
 ```java
-SuperActivityToast.onRestoreState(Activity.this, savedInstanceState);
+SuperActivityToast.onRestoreState(savedInstanceState, Activity.this);
 ```
 
 <br>
