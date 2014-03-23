@@ -52,7 +52,7 @@ SuperCardToast.create(Playground.this, "Hello world!", SuperToast.Duration.SHORT
 SuperCardToast superCardToast = new SuperCardToast(Activity.this);
 superCardToast.setText("Hello world!");
 superCardToast.setDuration(SuperToast.Duration.LONG);
-superCardToast.setBackgroundResource(SuperToast.Background.PURPLE);
+superCardToast.setBackground(SuperToast.Background.PURPLE);
 superCardToast.setTextColor(Color.WHITE);
 superCardToast.setSwipeToDismiss(true);
 superCardToast.show();
