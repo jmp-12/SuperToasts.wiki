@@ -45,7 +45,7 @@ New SuperActivityToast object styled via methods and will dismiss if the user to
 SuperActivityToast superActivityToast = new SuperActivityToast(Activity.this);
 superActivityToast.setText("Hello world!");
 superActivityToast.setDuration(SuperToast.Duration.LONG);
-superActivityToast.setBackgroundResource(SuperToast.Background.PURPLE);
+superActivityToast.setBackground(SuperToast.Background.PURPLE);
 superActivityToast.setTextColor(Color.WHITE);
 superActivityToast.setTouchToDismiss(true);
 superActivityToast.show();
