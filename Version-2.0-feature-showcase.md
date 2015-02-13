@@ -11,6 +11,16 @@ new SuperToast(MainActivity.this)
     .setAnimations(Style.ANIMATIONS_POP)
     .show();
 ```
+I should warn you that there is a specific order to the methods you can chain when using a `SuperActivityToast`. Use any methods specific to a `SuperActivityToast` **first**. Since SuperActivityToasts extend SuperToasts, they share basic methods. `SuperToast` methods will return a `SuperToast` instance which are not compatible with methods specifically designed for SuperActivityToasts.
+
+```java
+new SuperActivityToast(MainActivity.this, Style.green(), Style.TYPE_PROGRESS_BAR)
+    .setProgressIndeterminate(true) //SuperActivityToast method
+    .setIndeterminate(true) //SuperActivityToast method
+    .setText("I am a SuperActivityToast") //SuperToast method
+    .setDuration(Style.DURATION_LONG) //SuperToast method
+    .show();
+```
 
 ### SDK specific frames
 In version 1.3.4 of the library, the frame (or background shape) was set accordingly depending on the device's SDK level. With version 2.0, it still is! The difference is that now you can explicitly request a specific frame to be used with a `SuperToast` or `SuperActivityToast`. Of course, setting the frame explicitly will mean that the library will no longer choose a frame based on the device's SDK level. 
