@@ -149,5 +149,5 @@ If you are using any OnClickWrappers or OnDismissWrapers you must create a new W
 ```java
 Wrappers wrappers = new Wrappers();
 wrappers.add(onClickWrapper);
-SuperActivityToast.onRestoreState(Activity.this, savedInstanceState, wrappers);
+SuperActivityToast.onRestoreState(savedInstanceState, Activity.this, wrappers);
 ```
